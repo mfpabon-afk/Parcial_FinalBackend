@@ -12,10 +12,9 @@ $endpoints = require __DIR__ . '/../autenticacion/presentation/routers/endpoints
 $app = AppFactory::create();
 
 $app->addBodyParsingMiddleware();
-$app->addRoutingMiddleware();
-$app->addErrorMiddleware(true, true, true);
-
-$cors($app);
 $endpoints($app);
+$app->addRoutingMiddleware();
+$cors($app);
+$app->addErrorMiddleware(true, true, true);
 
 $app->run();
