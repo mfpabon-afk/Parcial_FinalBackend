@@ -1,19 +1,25 @@
-CREATE DATABASE ms_pedidos;
+CREATE DATABASE IF NOT EXISTS ms_pedidos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ms_pedidos;
 
-CREATE TABLE pedidos (
+CREATE TABLE IF NOT EXISTS pedidos (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     mesa_id BIGINT UNSIGNED NOT NULL,
     fecha DATE NOT NULL,
     hora TIME NOT NULL,
     subtotal DECIMAL(10,2) NOT NULL DEFAULT 0,
     total DECIMAL(10,2) NOT NULL DEFAULT 0,
-    estado ENUM('pendiente','en_preparacion','entregado','pagado','cancelado') DEFAULT 'pendiente',
+    estado ENUM(
+        'pendiente',
+        'en_preparacion',
+        'entregado',
+        'pagado',
+        'cancelado'
+    ) DEFAULT 'pendiente',
     created_at TIMESTAMP NULL DEFAULT NULL,
     updated_at TIMESTAMP NULL DEFAULT NULL
 );
 
-CREATE TABLE detalles_pedidos (
+CREATE TABLE IF NOT EXISTS detalles_pedidos (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     pedido_id BIGINT UNSIGNED NOT NULL,
     producto_id BIGINT UNSIGNED NOT NULL,
@@ -24,13 +30,13 @@ CREATE TABLE detalles_pedidos (
     created_at TIMESTAMP NULL DEFAULT NULL,
     updated_at TIMESTAMP NULL DEFAULT NULL,
     CONSTRAINT fk_detalles_pedidos_pedidos
-        FOREIGN KEY (pedido_id) REFERENCES pedidos(id)
+        FOREIGN KEY (pedido_id)
+        REFERENCES pedidos(id)
 );
 
-INSERT INTO pedidos (mesa_id, fecha, hora, subtotal, total, estado, created_at, updated_at)
-VALUES (1, '2026-06-10', '20:00:00', 36000, 36000, 'pendiente', NOW(), NOW());
+INSERT INTO pedidos (mesa_id, fecha, hora, subtotal, total, estado, created_at, updated_at) VALUES
+(1, '2026-06-10', '20:00:00', 45000, 45000, 'pendiente', NOW(), NOW());
 
-INSERT INTO detalles_pedidos (pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, subtotal, created_at, updated_at)
-VALUES
-(1, 1, 'Hamburguesa Especial', 1, 28000, 28000, NOW(), NOW()),
-(1, 2, 'Limonada Natural',     1,  8000,  8000, NOW(), NOW());
+INSERT INTO detalles_pedidos (pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, subtotal, created_at, updated_at) VALUES
+(1, 1, 'Salmón Acevichado Roll', 1, 34000, 34000, NOW(), NOW()),
+(1, 6, 'Té Matcha Frío', 1, 11000, 11000, NOW(), NOW());
